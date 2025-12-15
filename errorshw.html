@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Array and Map with Error Handling</title>
+</head>
+<body>
+    <h2>Array and Map Demo with Error Handling</h2>
+    <div id="output"></div>
+
+    <script>
+    
+        const fruits = ["Apple", "Banana", "Cherry", "Date"];
+
+     
+        const fruitColors = new Map();
+        fruitColors.set("Apple", "Red");
+        fruitColors.set("Banana", "Yellow");
+        fruitColors.set("Cherry", "Red");
+        fruitColors.set("Date", "Brown");
+
+        let output = "";
+
+        function displayArray(arr) {
+            try {
+                if (!Array.isArray(arr)) throw new Error("Provided value is not an array.");
+                let html = "<h3>Fruits Array:</h3><ul>";
+                arr.forEach((fruit, index) => {
+                    if (!fruit) throw new Error(`Fruit at index ${index} is invalid.`);
+                    html += `<li>${fruit}</li>`;
+                });
+                html += "</ul>";
+                return html;
+            } catch (err) {
+                return `<p style="color:red;">Error displaying array: ${err.message}</p>`;
+            }
+        }
+
+        
+        function displayMap(map) {
+            try {
+                if (!(map instanceof Map)) throw new Error("Provided value is not a Map.");
+                let html = "<h3>Fruit Colors Map:</h3><ul>";
+                map.forEach((color, fruit) => {
+                    if (!fruit || !color) throw new Error(`Invalid key-value pair: ${fruit} - ${color}`);
+                    html += `<li>${fruit}: ${color}</li>`;
+                });
+                html += "</ul>";
+                return html;
+            } catch (err) {
+                return `<p style="color:red;">Error displaying map: ${err.message}</p>`;
+            }
+        }
+
+        output += displayArray(fruits);
+        output += displayMap(fruitColors);
+
+        document.getElementById("output").innerHTML = output;
+    </script>
+</body>
+</html>
